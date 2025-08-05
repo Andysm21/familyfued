@@ -1,0 +1,23 @@
+[
+    {
+      "question": "Name something people do when they wake up.",
+      "answers": [
+        { "text": "1", "points": 30 },
+        { "text": "2", "points": 20 },
+        { "text": "3", "points": 18 },
+        { "text": "4", "points": 15 },
+        { "text": "5", "points": 10 }
+      ]
+    },
+    {
+      "question": "Q2",
+      "answers": [
+        { "text": "1", "points": 30 },
+        { "text": "2", "points": 20 },
+        { "text": "3", "points": 18 },
+        { "text": "4", "points": 15 },
+        { "text": "5", "points": 10 }
+      ]
+    }
+  ]
+  

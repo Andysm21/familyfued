@@ -1,14 +1,48 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="/public/css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Family Feud Host</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
 </head>
+<body class="host-screen">
+  <header>
+    <img src="./assets/logotransparent.png" alt="Family Feud Logo" id="logo" />
+    <h1>Family Feud</h1>
+    <div id="round-info"></div>
+  </header>
 
-<body>
-    <script src="/socket.io/socket.io.js"    ></script>
-    <script src="/public/js/jquery.min.js"   ></script>
-    <script src="/public/js/TweenMax.min.js" ></script>
-    <script src="/public/js/FamilyFeud.js"   ></script>
+  <main>
+    <div id="announcer"></div>
+    <div id="strike-overlay" class="strike-hidden">❌</div>
+    <div id="action-popup"></div>
+
+    <section id="question-area">
+      <h2 id="question-text">Waiting for question...</h2>
+      <ul id="answers-list"></ul>
+    </section>
+
+    <section id="scoreboard">
+      <h3>Scores</h3>
+      <div id="teams-container"></div>
+    </section>
+
+    <section id="controls">
+      <button id="start-round">Start Round</button>
+      <button id="reveal-answers" disabled>Reveal All</button>
+      <button id="next-round" disabled>Next Round</button>
+      <button id="finish-game">Finish Game</button>
+    </section>
+  </main>
+
+  <div id="leaderboard" class="hidden">
+    <h2>🏆 Final Scores</h2>
+    <ul id="leaderboard-list"></ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="game.js"></script>
 </body>
-
 </html>
