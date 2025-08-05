@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-screen">
+  <header>
+    <img src="assets/logotransparent.png" id="logo" alt="Logo" />
+    <h1>Admin Panel</h1>
+  </header>
+
+  <main>
+    <div id="question"></div>
+    <ul id="admin-answers-list"></ul>
+
+    <div class="team-select">
+      <label for="team">Assign to team:</label>
+      <select id="team"></select>
+    </div>
+
+    <div id="admin-controls">
+      <button id="start-game">Start Game</button>
+      <button id="reveal-btn">Reveal Answer</button>
+      <button onclick="triggerStrike()">❌ Strike</button>
+      <button id="next-question">Next Question</button>
+      <button id="finish-game">Finish Game</button>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
