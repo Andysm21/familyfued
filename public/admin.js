@@ -38,13 +38,32 @@ function renderQuestion() {
   const list = document.getElementById("admin-answers-list");
   list.innerHTML = "";
 
+  // Create two columns
+  const leftCol = document.createElement("ul");
+  const rightCol = document.createElement("ul");
+  leftCol.classList.add("answers-col");
+  rightCol.classList.add("answers-col");
+
   q.answers.forEach((a, i) => {
     const li = document.createElement("li");
     const disabled = revealed[i] ? "disabled checked" : "";
     li.innerHTML = `<label><input type="radio" name="answer" data-index="${i}" ${disabled}/> ${a.text} (${a.points} pts)</label>`;
-    list.appendChild(li);
+
+    if (i < 4) {
+      leftCol.appendChild(li);
+    } else {
+      rightCol.appendChild(li);
+    }
   });
+
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("answers-wrapper");
+  wrapper.appendChild(leftCol);
+  wrapper.appendChild(rightCol);
+
+  list.appendChild(wrapper);
 }
+
 
 async function startGame() {
   const q = questions[0];

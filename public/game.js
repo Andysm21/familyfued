@@ -27,59 +27,96 @@ function showStrike() {
   }
   
 
-async function loadGame() {
-  const state = await fetch("/api/game-state").then((res) => res.json());
-
-  const questionDiv = document.getElementById("question");
-  const list = document.getElementById("answers-list");
-  const scoreboard = document.getElementById("scoreboard");
-
-  if (state.showStrike && !strikeShown) {
-    strikeShown = true;
-    showStrike();
-  }
-
-  // Final leaderboard
-  if (state.showFinal) {
-    questionDiv.textContent = "🏁 Final Scores";
+  async function loadGame() {
+    const state = await fetch("/api/game-state").then(res => res.json());
+  
+    const questionDiv = document.getElementById("question");
+    const list = document.getElementById("answers-list");
+    const scoreboard = document.getElementById("scoreboard");
+    const leaderboard = document.getElementById("leaderboard");
+    const main = document.getElementById("main");
+  
+    // Handle strike
+    if (state.showStrike) {
+      showStrike();
+    }
+  
+    // Show final leaderboard
+    if (state.showFinal) {
+      questionDiv.remove();
+      main.remove();
+      list.remove();
+      list.innerHTML = "";
+    
+      // Style scoreboard for center alignment
+      scoreboard.classList.add("final-mode");
+      scoreboard.style.position = "fixed";
+      scoreboard.style.top = "50%";
+      scoreboard.style.left = "50%";
+      scoreboard.style.transform = "translate(-50%, -50%)";
+      scoreboard.style.width = "auto";
+      scoreboard.style.height = "auto";
+    
+      scoreboard.innerHTML = "<h2>🏆 Leaderboard</h2>";
+    
+      const sorted = Object.entries(state.scores).sort((a, b) => b[1] - a[1]);
+      sorted.forEach(([team, score], i) => {
+        const div = document.createElement("div");
+        div.className = "score-line";
+        div.innerHTML = `<span class="rank">#${i + 1}</span> 
+                         <span class="team"> ${team}</span> 
+                         <span class="pts"> : ${score} pts</span>`;
+        scoreboard.appendChild(div);
+      });
+    
+      return;
+    }
+    
+    
+  
+    // Render question
+    questionDiv.textContent = state.question || "Waiting for question...";
+  
+    // Render answers in 2 columns
     list.innerHTML = "";
+    const leftCol = document.createElement("ul");
+    const rightCol = document.createElement("ul");
+    leftCol.classList.add("answers-col");
+    rightCol.classList.add("answers-col");
+  
+    state.answers.forEach((a, i) => {
+      const li = document.createElement("li");
+      li.textContent = state.revealed[i]
+        ? `${a.text} - ${a.points} pts`
+        : "________";
+  
+      if (i < 4) {
+        leftCol.appendChild(li);
+      } else {
+        rightCol.appendChild(li);
+      }
+    });
+  
+    const wrapper = document.createElement("div");
+    wrapper.classList.add("answers-wrapper");
+    wrapper.appendChild(leftCol);
+    wrapper.appendChild(rightCol);
+    list.appendChild(wrapper);
+  
+    // Render scoreboard on the right
     scoreboard.classList.remove("hidden");
-    scoreboard.innerHTML = "<h2>🏆 Leaderboard</h2>";
-
-    const sorted = Object.entries(state.scores).sort((a, b) => b[1] - a[1]);
-    sorted.forEach(([team, score], i) => {
-      const div = document.createElement("div");
-      div.className = "score-line";
-      div.innerHTML = `<span class="rank">#${i + 1}</span> <span class="team">${team}</span> <span class="pts">${score} pts</span>`;
-      scoreboard.appendChild(div);
-    });
-    return;
+    scoreboard.innerHTML = "<h3>Scoreboard</h3><ul id='score-list'></ul>";
+    const scoreList = scoreboard.querySelector("#score-list");
+  
+    Object.entries(state.scores)
+      .sort(([, a], [, b]) => b - a)
+      .forEach(([team, score]) => {
+        const li = document.createElement("li");
+        li.textContent = `${team}: ${score} pts`;
+        scoreList.appendChild(li);
+      });
   }
-
-  // Normal gameplay rendering
-  questionDiv.textContent = state.question || "Waiting for question...";
-  list.innerHTML = "";
-  state.answers.forEach((a, i) => {
-    const li = document.createElement("li");
-    li.textContent = state.revealed[i]
-      ? `${a.text} - ${a.points} pts`
-      : "________";
-    list.appendChild(li);
-  });
-
-  // Live scoreboard
-  scoreboard.classList.remove("hidden");
-  scoreboard.innerHTML = "<h3>📊 Scoreboard</h3>";
-
-  Object.entries(state.scores)
-    .sort(([, a], [, b]) => b - a)
-    .forEach(([team, score]) => {
-      const div = document.createElement("div");
-      div.classList.add("score-entry");
-      div.textContent = `${team}: ${score} pts`;
-      scoreboard.appendChild(div);
-    });
-}
+  
 
 // Start polling every second
 setInterval(loadGame, 1000);

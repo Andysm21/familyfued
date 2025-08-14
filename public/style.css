@@ -1,159 +1,260 @@
 body {
-    font-family: 'Arial', sans-serif;
-    background: url("assets/bg.jpg") no-repeat center center fixed;
-    background-size: cover;
-    color: white;
-    margin: 0;
-    padding: 1rem;
-  }
-  
-  header {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-  
-  #logo {
-    max-width: 220px;
-    margin-bottom: 0.5rem;
-  }
-  
-  main {
-    max-width: 800px;
-    margin: auto;
-    background: rgba(0,0,0,0.7);
-    padding: 2rem;
-    border-radius: 12px;
-  }
-  
-  ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  li {
-    background: #004aad;
-    padding: 1rem;
-    margin: 0.5rem 0;
-    border-radius: 8px;
-    font-size: 1.2rem;
-    border: 2px solid #ffd700;
-  }
-  
-  button {
-    margin-top: 1rem;
-    padding: 1rem;
-    font-weight: bold;
-    background: #ffd700;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  
-  .team-select {
-    margin-top: 1rem;
-  }
-  
-  #scoreboard div {
-    margin-top: 0.5rem;
-    font-size: 1.1rem;
-  }
-  #strike-overlay {
-    position: fixed;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 10rem;
-    color: red;
-    text-shadow: 4px 4px 10px black;
-    display: none;
-    z-index: 9999;
-  }
-  
-  #strike-overlay.visible {
-    display: block;
-  }
-  #strike-overlay {
-    position: fixed;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 10rem;
-    color: red;
-    text-shadow: 4px 4px 10px black;
-    display: none;
-    z-index: 9999;
-  }
-  .strike-visible {
-    display: block !important;
-  }
-      /* Scoreboard section (live during game) */
+  font-family: 'Arial', sans-serif;
+  background: url("assets/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  margin: 0;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+#logo {
+  max-width: 220px;
+  margin-bottom: 0.5rem;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(0,0,0,0.7);
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #004aad;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  border: 2px solid #ffd700;
+  text-align: center;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 1rem;
+  font-weight: bold;
+  background: #ffd700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.team-select {
+  margin-top: 1rem;
+}
+
+/* Strike Overlay */
+#strike-overlay {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10rem;
+  color: red;
+  text-shadow: 4px 4px 10px black;
+  display: none;
+  z-index: 9999;
+}
+
+.strike-visible {
+  display: block !important;
+}
+
+/* Two-column answers layout */
+.answers-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.answers-col {
+  flex: 1;
+}
+
+.answers-col li {
+  min-height: 3rem;
+}
+
+/* Scoreboard fixed to the right */
 #scoreboard {
-    position: fixed;
-    bottom: 2%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.85);
-    padding: 1.5em 2em;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-    z-index: 900;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  position: fixed;
+  top: 20%;
+  right: 2%;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 1.5em 2em;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#scoreboard h3 {
+  margin-bottom: 0.5em;
+  color: #ffd700;
+  font-size: 1.8rem;
+}
+
+#scoreboard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+#scoreboard li {
+  padding: 0.4em 1em;
+  border-bottom: 1px solid #555;
+  color: #fff;
+}
+
+/* Leaderboard at the end */
+#leaderboard {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 2em 3em;
+  border-radius: 16px;
+  z-index: 1003;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+  max-width: 500px;
+  display: none;
+}
+
+#leaderboard h2 {
+  font-size: 2.5rem;
+  color: #ffd700;
+  margin-bottom: 1em;
+  text-shadow: 2px 2px 6px #000;
+}
+
+#leaderboard ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.8rem;
+}
+
+#leaderboard li {
+  padding: 0.5em;
+  border-bottom: 1px solid #444;
+  color: #fff;
+}
+/* --- Question styling --- */
+#question {
+  font-size: 2rem;           /* bigger */
+  font-weight: bold;         /* bold */
+  text-align: center;        /* centered */
+  margin-bottom: 1.5rem;     /* spacing from answers */
+  color: #ffd700;            /* gold color */
+  text-shadow: 2px 2px 4px #000;
+}
+
+/* --- Answer styling --- */
+.answers-col li {
+  font-size: 1.5rem;         /* bigger text */
+  font-weight: bold;         /* bold answers */
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: white;
+  text-shadow: 1px 1px 3px #000;
+  background: #004aad;
+  border: 2px solid #ffd700;
+  transition: background 0.2s ease;
+}
+
+.answers-col li:hover {
+  background: #0066ff;       /* brighter blue on hover */
+}
+/* --- Gap between main content and scoreboard (game running) --- */
+.game-screen main {
+  margin-right: 350px; /* space for the scoreboard */
+}
+
+/* give scoreboard a predictable width so the gap feels right */
+#scoreboard {
+  width: 260px;    /* adjust with the margin-right above */
+  right: 20px;     /* keeps it a bit off the edge */
+}
+
+/* keep things usable on narrow screens */
+@media (max-width: 1024px) {
+  .game-screen main {
+    margin-right: 0; /* stack when space is tight */
   }
-  
-  #scoreboard h3 {
-    margin-bottom: 0.5em;
-    color: #ffd700;
-    font-size: 1.8rem;
+  #scoreboard {
+    position: static;   /* flows under the main */
+    width: auto;
+    margin-top: 12px;
   }
-  
-  #scoreboard ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-size: 1.2rem;
-  }
-  
-  #scoreboard li {
-    padding: 0.4em 1em;
-    border-bottom: 1px solid #555;
-    color: #fff;
-  }
-  
-  /* Leaderboard at the end */
-  #leaderboard {
-    position: fixed;
-    top: 15%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.95);
-    color: white;
-    padding: 2em 3em;
-    border-radius: 16px;
-    z-index: 1003;
-    text-align: center;
-    box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
-    max-width: 500px;
-    display: none;
-  }
-  
-  #leaderboard h2 {
-    font-size: 2.5rem;
-    color: #ffd700;
-    margin-bottom: 1em;
-    text-shadow: 2px 2px 6px #000;
-  }
-  
-  #leaderboard ul {
-    list-style: none;
-    padding: 0;
-    font-size: 1.8rem;
-  }
-  
-  #leaderboard li {
-    padding: 0.5em;
-    border-bottom: 1px solid #444;
-    color: #fff;
-  }
-  
+}
+/* --- Final Leaderboard Styling (Smaller, Cleaner) --- */
+#scoreboard.final-mode {
+  background: rgba(0, 0, 0, 0.92);
+  padding: 1.2em 2em;
+  border-radius: 14px;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  text-align: center;
+  width: auto;
+  min-width: 260px;
+}
+
+#scoreboard.final-mode h2 {
+  font-size: 2rem; /* reduced from 3rem */
+  color: #ffd700;
+  margin-bottom: 0.8em;
+  text-shadow: 1px 1px 3px #000;
+  font-weight: bold;
+}
+
+#scoreboard.final-mode .score-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4em 0.6em; /* tighter padding */
+  font-size: 1.1rem; /* reduced from 1.6rem */
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+#scoreboard.final-mode .rank {
+  color: #ffd700;
+  font-size: 1.1em; /* smaller */
+  text-shadow: 1px 1px 2px #000;
+  min-width: 2em;
+}
+
+#scoreboard.final-mode .team {
+  flex: 1;
+  text-align: left;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#scoreboard.final-mode .pts {
+  color: #00ffcc;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#title {
+  font-size: 1.5rem;           /* bigger */
+  font-weight: bold;         /* bold */
+  text-align: center;        /* centered */
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
