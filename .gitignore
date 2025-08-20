@@ -1,0 +1,64 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# Output directories
+/dist
+/out
+/build
+/release
+/.webpack
+
+# Electron forge/builder outputs
+/.cache
+/.electron
+/.idea
+/.vscode
+
+# OS junk
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage & testing
+coverage/
+.nyc_output
+/.jest/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# VSCode / JetBrains project files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.idea/
+
+# Electron crash reports
+*.dmp
+
+# Misc
+*.tgz
+*.zip
+*.tar.gz
+
+# MacOS metadata
+.AppleDouble
+.LSOverride
