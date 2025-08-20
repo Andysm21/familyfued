@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +8,7 @@
 <body class="game-screen">
   <header>
     <img src="assets/logotransparent.png" id="logo" alt="Logo" />
-    <h1 id="title">Maraashly Feud Vol.1</h1>
+    <h1 id="title">Hat Akhrak Feud Vol.1</h1>
   </header>
 
   <main id="main">
@@ -26,8 +26,91 @@
   </div>
   <div id="strike-overlay">❌</div>
   <audio id="buzzer-sound" src="assets/buzzer.mp3" preload="auto"></audio>
+  <audio id="applause-sound" src="assets/applause.mp3" preload="auto"></audio>
 
   <script src="game.js"></script>
+  <script src="libs/confetti.browser.min.js"></script>
+  <script>
+    const applause = document.getElementById("applause-sound");
   
+    function triggerCelebration() {
+      // 🎶 Play applause
+      applause.currentTime = 0;
+      applause.play();
+  
+      // 🎉 Fire confetti
+      const duration = 2 * 1000;
+      const end = Date.now() + duration;
+  
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+  
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+  
+    // 🔄 Poll the server every 1s for celebration trigger
+    setInterval(async () => {
+      const res = await fetch("/api/celebrate");
+      const data = await res.json();
+      if (data.celebrate) {
+        triggerCelebration();
+      }
+    }, 1000);
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Family Feud - Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="game-screen">
+  <header>
+    <img src="assets/logotransparent.png" id="logo" alt="Logo" />
+    <h1 id="title">Hat Akhrak Feud Vol.1</h1>
+  </header>
+
+  <main id="main">
+    <div id="question"></div>
+    <ul id="answers-list"></ul>
+  </main>
+
+  <div id="scoreboard" class="hidden">
+    <h3>Live Scores</h3>
+    <ul id="score-list"></ul>
+  </div>
+  <div id="leaderboard" class="hidden">
+    <h2>🏆 Final Leaderboard</h2>
+    <ul id="leaderboard-list"></ul>
+  </div>
+  <div id="strike-overlay">❌</div>
+
+  <audio id="buzzer-sound" src="assets/buzzer.mp3" preload="auto"></audio>
+  <audio id="applause-sound" src="assets/applause.mp3" preload="auto"></audio>
+
+  <!-- ✅ Add Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+  <script src="libs/confetti.browser.min.js"></script>
+
+  <!-- celebration script stays the same -->
 </body>
 </html>

@@ -86,7 +86,7 @@ async function revealSelected() {
     const team = document.getElementById("team").value;
     state.scores[team] += q.answers[i].points;
   }
-
+  await fetch("/api/celebrate", { method: "POST" });
   await updateState(q);
   renderQuestion();
 }
@@ -137,3 +137,6 @@ async function updateState(question) {
 
   state = payload;
 }
+
+
+admin.js

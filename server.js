@@ -1,81 +1,102 @@
-const express = require('express');
-const path = require('path');
-const bodyParser = require('body-parser');
-const fs = require('fs');
+const express = require("express");
+const path = require("path");
+const bodyParser = require("body-parser");
+const fs = require("fs");
 
 const app = express();
 const PORT = 3000;
 
 app.use(bodyParser.json());
-app.use(express.static(path.join(__dirname, 'public')));
 
+// Serve static files
+app.use(express.static(path.join(__dirname, "public")));
+
+// Game state
 let gameState = {
-    question: null,
-    answers: [],
-    revealed: [],
-    scores: {},
-    showFinal: false,
-    showStrike: false,
-    round: 0
-  };
-  
-  app.post("/api/strike", (req, res) => {
-    gameState.showStrike = true;
-    res.json({ status: "strike triggered" });
-  });
-  
-  app.post("/api/clear-strike", (req, res) => {
-    gameState.showStrike = false;
-    res.json({ status: "strike cleared" });
-  });
-  
+  question: null,
+  answers: [],
+  revealed: [],
+  scores: {},
+  showFinal: false,
+  showStrike: false,
+  round: 0
+};
 
-const teams = require('./data/config.json').teams;
-teams.forEach(t => gameState.scores[t] = 0);
+let celebration = false;
 
-// Serve questions
-const questions = require('./data/questions.json');
+// 🎉 Celebration
+app.post("/api/celebrate", (req, res) => {
+  celebration = true;
+  res.json({ status: "celebration triggered" });
+});
+
+app.get("/api/celebrate", (req, res) => {
+  if (celebration) {
+    celebration = false;
+    res.json({ celebrate: true });
+  } else {
+    res.json({ celebrate: false });
+  }
+});
+
+// ❌ Strike endpoints
+app.post("/api/strike", (req, res) => {
+  gameState.showStrike = true;
+  setTimeout(() => (gameState.showStrike = false), 1500);
+  res.json({ status: "strike shown" });
+});
+app.post("/api/clear-strike", (req, res) => {
+  gameState.showStrike = false;
+  res.json({ status: "strike cleared" });
+});
+
+// Helper to get JSON file path in packaged or dev
+function getDataPath(file) {
+  if (process.resourcesPath && app.isPackaged) {
+    // After packaging
+    return path.join(process.resourcesPath, "data", file);
+  }
+  // Dev mode
+  return path.join(__dirname, "data", file);
+}
+
+// Load config
+const configPath = getDataPath("config.json");
+const teams = JSON.parse(fs.readFileSync(configPath, "utf-8")).teams;
+
+// Initialize scores
+teams.forEach((t) => (gameState.scores[t] = 0));
+
+// Load questions
+const questionsPath = getDataPath("questions.json");
+const questions = JSON.parse(fs.readFileSync(questionsPath, "utf-8"));
 
 // API Endpoints
-app.get("/api/questions", (_, res) => {
-  res.json(questions);
+app.get("/api/questions", (_, res) => res.json(questions));
+app.get("/api/config", (_, res) => res.json({ teams }));
+
+app.get("/api/game-state", (_, res) => {
+  const currentState = { ...gameState };
+  if (gameState.showStrike) gameState.showStrike = false;
+  res.json(currentState);
 });
 
-app.get("/api/config", (_, res) => {
-  res.json({ teams });
+app.post("/api/set-state", (req, res) => {
+  const { question, answers, revealed, scores, showFinal, round } = req.body;
+  gameState = {
+    ...gameState,
+    question,
+    answers,
+    revealed,
+    scores,
+    showFinal,
+    round,
+    showStrike: false
+  };
+  res.json({ status: "ok" });
 });
 
-app.get("/api/game-state", (req, res) => {
-    const currentState = { ...gameState }; // clone
-    if (gameState.showStrike) {
-      gameState.showStrike = false; // ✅ auto-clear after sending
-    }
-    res.json(currentState);
-  });
-  
-  
-  app.post("/api/set-state", (req, res) => {
-    const { question, answers, revealed, scores, showFinal, round } = req.body;
-    gameState = {
-      ...gameState,
-      question,
-      answers,
-      revealed,
-      scores,
-      showFinal,
-      round,
-      showStrike: false // always reset when setting full state
-    };
-    res.json({ status: "ok" });
-  });
-  // ✅ STRIKE endpoint with auto-clear
-app.post("/api/strike", (req, res) => {
-    gameState.showStrike = true;
-    setTimeout(() => {
-      gameState.showStrike = false;
-    }, 1500); // auto-clear after 1.5 seconds
-    res.json({ status: "strike shown" });
-  });
+// Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
 });

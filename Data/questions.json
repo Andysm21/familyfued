@@ -1,28 +1,236 @@
 [
   {
-    "question": "Name something people do when they wake up.",
+    "question": "Name a must-have item at camp?",
     "answers": [
-      { "text": "Answer 1", "points": 30 },
-      { "text": "Answer 2", "points": 25 },
-      { "text": "Answer 3", "points": 20 },
-      { "text": "Answer 4", "points": 18 },
-      { "text": "Answer 5", "points": 15 },
-      { "text": "Answer 6", "points": 12 },
-      { "text": "Answer 7", "points": 10 },
-      { "text": "Answer 8", "points": 8 }
+      { "text": "Deodorant", "points": 7 },
+      { "text": "Gazma/Shebsheb", "points": 6 },
+      { "text": "Swim Suit", "points": 4 },
+      { "text": "Cap", "points": 3 },
+      { "text": "Shampoo", "points": 2 },
+      { "text": "Bible", "points": 2 },
+      { "text": "ToothPaste", "points": 1 },
+      { "text": "Sun Screen", "points": 1 }
     ]
   },
   {
-    "question": "Name something people do when they wake up.",
+    "question": "Name a reason someone might be late?",
     "answers": [
-      { "text": "Answer 1", "points": 30 },
-      { "text": "Answer 2", "points": 25 },
-      { "text": "Answer 3", "points": 20 },
-      { "text": "Answer 4", "points": 18 },
-      { "text": "Answer 5", "points": 15 },
-      { "text": "Answer 6", "points": 12 },
-      { "text": "Answer 7", "points": 10 },
-      { "text": "Answer 8", "points": 8 }
+      { "text": "Nayem", "points": 10 },
+      { "text": "Traffic", "points": 6 },
+      { "text": "Toilette", "points": 4 },
+      { "text": "Mar2a3a", "points": 4 },
+      { "text": "Work", "points": 2 },
+      { "text": "Ba3mel Sha3ry", "points": 1 },
+      { "text": "3ashan el ba2y hayet2a5ar", "points": 1 },
+      { "text": "Getting Ready", "points": 1 }
+    ]
+  },
+  {
+    "question": "What do you hear everyday at camp?",
+    "answers": [
+      { "text": "Sofara", "points": 17 },
+      { "text": "Sa7ayan", "points": 6 },
+      { "text": "El Akl we7esh", "points": 1 },
+      { "text": "Ana rafe3 Eydy", "points": 1 },
+      { "text": "Wa7ed ra7 yerosh", "points": 1 },
+      { "text": "10 Bedat", "points": 12 },
+      { "text": "Abl Edena", "points": 1 },
+      { "text": "Uncle Momken reparil gel", "points": 1 }
+    ]
+  },
+  {
+    "question": "Something you use/say once a year",
+    "answers": [
+      { "text": "Birthday Candles", "points": 3 },
+      { "text": "Happy new Year", "points": 1 },
+      { "text": "Gym", "points": 1 },
+      { "text": "Forshet Sha3r", "points": 1 },
+      { "text": "Easter Egg", "points": 1 },
+      { "text": "Galabeya", "points": 1 },
+      { "text": "Christmas Tree/Decoration", "points": 11 },
+      { "text": "Za3af", "points": 1 }
+    ]
+  },
+  {
+    "question": "What’s the worst thing to forget when you’re going to a camp?",
+    "answers": [
+      { "text": "Gazma/Slippers", "points": 4 },
+      { "text": "Swim Suit", "points": 3 },
+      { "text": "Forshet Senan", "points": 1 },
+      { "text": "Sharab", "points": 1 },
+      { "text": "Towel", "points": 2 },
+      { "text": "Boxer", "points": 4 },
+      { "text": "Deodorant", "points": 2 },
+      { "text": "Sun Scren", "points": 1 }
+    ]
+  },
+  {
+    "question": "Law makhdomeen ba2o khodam, what's the first rule they'd change?",
+    "answers": [
+      { "text": "Change Sleep schedule", "points": 12 },
+      { "text": "More Break Time", "points": 2 },
+      { "text": "Use Phones/Have Phones", "points": 8 },
+      { "text": "No discipline", "points": 3 },
+      { "text": "No Shorts in ka3a", "points": 1 },
+      { "text": "Takeef all day", "points": 1 },
+      { "text": "Fy hezar bel eyd", "points": 1 },
+      { "text": "Delivery fel camp", "points": 1 }
+    ]
+  },
+  {
+    "question": "Hardest Language to learn?",
+    "answers": [
+      { "text": "Chinese", "points": 15 },
+      { "text": "Mandarin", "points": 2 },
+      { "text": "Japanese", "points": 2 },
+      { "text": "German", "points": 4 },
+      { "text": "Arabic", "points": 2 },
+      { "text": "Russian", "points": 3 },
+      { "text": "Indian", "points": 1 },
+      { "text": "Polish", "points": 2 }
+    ]
+  },
+  {
+    "question": "Name a food you eat with your hands",
+    "answers": [
+      { "text": "Wings", "points": 1 },
+      { "text": "Burger", "points": 4 },
+      { "text": "Tacos", "points": 1 },
+      { "text": "Pizza", "points": 9 },
+      { "text": "Hamam", "points": 2 },
+      { "text": "Hawawshi", "points": 1 },
+      { "text": "Fera5", "points": 3 },
+      { "text": "Fries", "points": 1 }
+    ]
+  },
+  {
+    "question": "Name something you can’t do without a mirror",
+    "answers": [
+      { "text": "Makeup", "points": 9 },
+      { "text": "Shave beard", "points": 8 },
+      { "text": "Cut my hair", "points": 4 },
+      { "text": "Drive", "points": 6 },
+      { "text": "Look at myself", "points": 1 },
+      { "text": "Floss", "points": 2 },
+      { "text": "Asara7 Sha3ry", "points": 2 },
+      { "text": "Take a pic", "points": 1 }
+    ]
+  },
+  {
+    "question": "Name a reason makhdomeen would be late to a game",
+    "answers": [
+      { "text": "Toilette", "points": 5 },
+      { "text": "Snacks/Cantine", "points": 2 },
+      { "text": "Masme3sh el sofara", "points": 4 },
+      { "text": "Naymeen", "points": 11 },
+      { "text": "Benelbes", "points": 5 },
+      { "text": "Discipline", "points": 1 },
+      { "text": "Makeup", "points": 2 },
+      { "text": "Drink Water", "points": 3 }
+    ]
+  },
+  {
+    "question": "Name the top apps you use daily",
+    "answers": [
+      { "text": "Instagram", "points": 17 },
+      { "text": "Tiktok", "points": 8 },
+      { "text": "Whatsapp", "points": 16 },
+      { "text": "Snapchat", "points": 8 },
+      { "text": "Facebook", "points": 4 },
+      { "text": "Pintrest", "points": 1 },
+      { "text": "LinkedIn", "points": 1 },
+      { "text": "Google Maps", "points": 2 }
+    ]
+  },
+  {
+    "question": "Go-to coffee spots",
+    "answers": [
+      { "text": "Cilantro", "points": 4 },
+      { "text": "KK", "points": 3 },
+      { "text": "Deli", "points": 2 },
+      { "text": "Brown nose", "points": 1 },
+      { "text": "30 North", "points": 3 },
+      { "text": "Saints", "points": 2 },
+      { "text": "Abo Auf", "points": 1 },
+      { "text": "RAF", "points": 1 }
+    ]
+  },
+  {
+    "question": "A7la akla ba3d el bahr",
+    "answers": [
+      { "text": "Macarona w Pane", "points": 18 },
+      { "text": "Ice Cream", "points": 1 },
+      { "text": "KFC", "points": 2 },
+      { "text": "Wings", "points": 1 },
+      { "text": "Pizza", "points": 3 },
+      { "text": "Manga", "points": 2 },
+      { "text": "Freska", "points": 3 },
+      { "text": "Mashawy", "points": 3 }
+    ]
+  },
+  {
+    "question": "Beit Ro7nah abl kda fe camps",
+    "answers": [
+      { "text": "Sannabel", "points": 8 },
+      { "text": "Health Beach", "points": 12 },
+      { "text": "Saint Mark", "points": 2 },
+      { "text": "Reef Oropi", "points": 2 },
+      { "text": "Philo Compound", "points": 1 },
+      { "text": "Kings Land", "points": 4 },
+      { "text": "beit wadi el baraka", "points": 1 },
+      { "text": "Fakar we E3mel", "points": 1 }
+    ]
+  },
+  {
+    "question": "A7la Trip ba3d Camp",
+    "answers": [
+      { "text": "Malahy", "points": 13 },
+      { "text": "Ski Egypt", "points": 7 },
+      { "text": "Go Cart", "points": 2 },
+      { "text": "McDonalds", "points": 1 },
+      { "text": "Hardees", "points": 3 },
+      { "text": "Laser Tag", "points": 3 },
+      { "text": "Bowling", "points": 1 },
+      { "text": "Paint Ball", "points": 1 }
+    ]
+  },
+  {
+    "question": "Youngest Khadem fel Camp",
+    "answers": [
+      { "text": "Touta", "points": 6 },
+      { "text": "Mark Mechricky", "points": 2 },
+      { "text": "Ramzy", "points": 6 },
+      { "text": "Carol Milad", "points": 2 },
+      { "text": "Mima", "points": 8 },
+      { "text": "Karen Hany", "points": 2 },
+      { "text": "Seif Wadie", "points": 3 },
+      { "text": "Mounir", "points": 1 }
+    ]
+  },
+  {
+    "question": "CheaArkhas We A7la Local Brands",
+    "answers": [
+      { "text": "Basha", "points": 11 },
+      { "text": "Basic Look", "points": 13 },
+      { "text": "Buend", "points": 4 },
+      { "text": "Cloud", "points": 5 },
+      { "text": "In your Shoe", "points": 3 },
+      { "text": "Mobaco", "points": 3 },
+      { "text": "Organdy", "points": 1 },
+      { "text": "Zee", "points": 1 }
+    ]
+  },
+  {
+    "question": "Best games fel camp",
+    "answers": [
+      { "text": "Drapeaux", "points": 8 },
+      { "text": "Cluedo", "points": 4 },
+      { "text": "Benchball", "points": 1 },
+      { "text": "Flags", "points": 1 },
+      { "text": "Brennball", "points": 1 },
+      { "text": "Warriors", "points": 2 },
+      { "text": "Stratego", "points": 1 },
+      { "text": "BimBim", "points": 1 }
     ]
   }
 ]

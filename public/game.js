@@ -120,3 +120,6 @@ function showStrike() {
 
 // Start polling every second
 setInterval(loadGame, 1000);
+
+
+game.js
